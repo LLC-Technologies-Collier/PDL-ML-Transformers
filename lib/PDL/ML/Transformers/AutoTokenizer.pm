@@ -49,3 +49,51 @@ sub decode {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+PDL::ML::Transformers::AutoTokenizer - Load the right tokenizer for a model
+
+=head1 METHODS
+
+=head2 from_pretrained
+
+=for ref
+
+Load the tokenizer from a model directory.
+
+=for usage
+
+    my $tokenizer = PDL::ML::Transformers::AutoTokenizer->from_pretrained($dir);
+
+F<tokenizer.model> is read with L<PDL::ML::Token::SentencePiece>. If there is none,
+F<tokenizer.json> is read with L<PDL::ML::Token::Tokenisers>. Dies if both are
+missing.
+
+=head2 encode
+
+=for ref
+
+Turn text into an ndarray of token IDs.
+
+=for usage
+
+    my $ids = $tokenizer->encode($text);
+
+=head2 decode
+
+=for ref
+
+Turn token IDs back into text.
+
+=for usage
+
+    my $text = $tokenizer->decode($ids);
+
+=head1 COPYRIGHT AND LICENSE
+
+Copyright (c) 2026 by Google LLC. Same terms as Perl itself.
+
+=cut

@@ -79,6 +79,39 @@ PDL::ML::Transformers - Pure-Perl inference analog to HuggingFace transformers f
 
 This module is experimental; its API may change as the PDL::ML ecosystem evolves.
 
+=head1 FUNCTIONS
+
+Nothing is exported by default.
+
+=head2 apply_chat_template
+
+=for ref
+
+Turn chat messages into a prompt.
+
+=for usage
+
+    my $prompt = apply_chat_template(\@messages, style => 'chatml', add_generation_prompt => 1);
+
+Each message is a hashref with C<role> and C<content>. C<style> is C<gemma>, or
+C<chatml>, the default. C<add_generation_prompt> ends the prompt with the start of
+the assistant's turn. The template that comes with a model is not read.
+
+=head2 pipeline
+
+=for ref
+
+Load a model and return a coderef that runs it.
+
+=for usage
+
+    my $generate = pipeline('text-generation', model => $path, device => 'auto');
+    my $output   = $generate->($prompt, max_new_tokens => 128);
+
+C<model> is a path or URI for C<< PDL::ML->load >>, or an engine object that is
+already loaded. The coderef calls the engine's C<generate> method, or C<predict> if
+it has none. The task name is required, but does not change what is done.
+
 =head1 COPYRIGHT AND LICENSE
 
 Copyright (c) 2026 by Google LLC. Same terms as Perl itself.
